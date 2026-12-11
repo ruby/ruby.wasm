@@ -151,6 +151,14 @@ A _build_ is a combination of ruby version, _profile_, and _target_.
   </tbody>
 </table>
 
+Either profile takes extra extensions from `RUBY_WASM_ADDITIONAL_EXTS`, a comma-separated list. For example, a `minimal` build that also has `Digest::SHA256`:
+
+```console
+$ RUBY_WASM_ADDITIONAL_EXTS=digest,digest/sha2 rbwasm build --build-profile minimal -o ruby.wasm
+```
+
+A build's directory is named for its profile, not its extension list, so after changing `RUBY_WASM_ADDITIONAL_EXTS`, rebuild with `--clean`: `--reconfigure` keeps the previous list.
+
 ## Notable Limitations
 
 The current WASI target build does not yet support `Thread` related APIs. Specifically, WASI does not yet have an API for creating and managing threads yet.

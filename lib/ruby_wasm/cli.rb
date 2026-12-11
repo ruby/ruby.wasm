@@ -187,7 +187,7 @@ module RubyWasm
           config[:default_exts] += "," + env_additional_exts
         end
       when "minimal"
-        config[:default_exts] = ""
+        config[:default_exts] = ENV["RUBY_WASM_ADDITIONAL_EXTS"] || ""
       else
         RubyWasm.logger.error "Unknown profile: #{options[:profile]} (available: full, minimal)"
         exit 1
