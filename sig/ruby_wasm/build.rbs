@@ -83,6 +83,7 @@ module RubyWasm
     def src_dir: -> String
     def configure_file: -> String
     def fetch: (BuildExecutor executor) -> void
+    def self.verify_sha256: (String path, String? expected) -> void
     def build: (BuildExecutor executor) -> void
   end
 
