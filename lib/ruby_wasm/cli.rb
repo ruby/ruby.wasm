@@ -253,7 +253,7 @@ module RubyWasm
           name: "4.0",
           src: {
             type: "tarball",
-            url: "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.0.tar.gz"
+            url: "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.gz"
           },
           all_default_exts:
             "cgi/escape,continuation,coverage,date,digest/bubblebabble,digest,digest/md5,digest/rmd160,digest/sha1,digest/sha2,etc,fcntl,json,json/generator,json/parser,objspace,pathname,psych,rbconfig/sizeof,ripper,stringio,strscan,monitor,zlib,openssl",
@@ -263,7 +263,7 @@ module RubyWasm
           name: "3.4",
           src: {
             type: "tarball",
-            url: "https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.1.tar.gz"
+            url: "https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.gz"
           },
           all_default_exts:
             "cgi/escape,continuation,coverage,date,digest/bubblebabble,digest,digest/md5,digest/rmd160,digest/sha1,digest/sha2,etc,fcntl,json,json/generator,json/parser,objspace,pathname,psych,rbconfig/sizeof,ripper,stringio,strscan,monitor,zlib,openssl",
@@ -273,7 +273,7 @@ module RubyWasm
           name: "3.3",
           src: {
             type: "tarball",
-            url: "https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.3.tar.gz"
+            url: "https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.gz"
           },
           all_default_exts:
             "bigdecimal,cgi/escape,continuation,coverage,date,dbm,digest/bubblebabble,digest,digest/md5,digest/rmd160,digest/sha1,digest/sha2,etc,fcntl,fiber,gdbm,json,json/generator,json/parser,nkf,objspace,pathname,psych,racc/cparse,rbconfig/sizeof,ripper,stringio,strscan,monitor,zlib,openssl",
@@ -283,7 +283,7 @@ module RubyWasm
           name: "3.2",
           src: {
             type: "tarball",
-            url: "https://cache.ruby-lang.org/pub/ruby/3.2/ruby-3.2.4.tar.gz"
+            url: "https://cache.ruby-lang.org/pub/ruby/3.2/ruby-3.2.11.tar.gz"
           },
           all_default_exts:
             "bigdecimal,cgi/escape,continuation,coverage,date,dbm,digest/bubblebabble,digest,digest/md5,digest/rmd160,digest/sha1,digest/sha2,etc,fcntl,fiber,gdbm,json,json/generator,json/parser,nkf,objspace,pathname,psych,racc/cparse,rbconfig/sizeof,ripper,stringio,strscan,monitor,zlib,openssl",
