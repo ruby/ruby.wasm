@@ -34,6 +34,10 @@ module RubyWasm
       "openssl-#{version}-#{target}"
     end
 
+    def tarball_url
+      "https://github.com/openssl/openssl/releases/download/openssl-#{version}/openssl-#{version}.tar.gz"
+    end
+
     def self.verify_sha256(path, expected)
       return if expected.nil?
       actual = Digest::SHA256.file(path).hexdigest
@@ -85,7 +89,7 @@ module RubyWasm
                       "-o",
                       tarball_path,
                       "-L",
-                      "https://github.com/openssl/openssl/releases/download/openssl-#{version}/openssl-#{version}.tar.gz"
+                      tarball_url
       self.class.verify_sha256(tarball_path, @sha256)
       executor.system "tar",
                       "xzf",
