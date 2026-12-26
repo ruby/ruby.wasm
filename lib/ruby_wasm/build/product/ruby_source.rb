@@ -1,3 +1,4 @@
+require "digest"
 require_relative "./product"
 
 module RubyWasm
@@ -65,6 +66,7 @@ module RubyWasm
         tarball_path =
           File.join(File.dirname(src_dir), File.basename(src_dir) + ".tar.gz")
         executor.system("curl", "-L", "-o", tarball_path, @params[:url])
+        self.class.verify_sha256(tarball_path, @params[:sha256])
         executor.system(
           "tar",
           "xf",
@@ -82,6 +84,13 @@ module RubyWasm
       (@params[:patches] || []).each do |patch_path|
         executor.system "patch", "-p1", "-i", patch_path, chdir: src_dir
       end
+    end
+
+    def self.verify_sha256(path, expected)
+      return if expected.nil?
+      actual = Digest::SHA256.file(path).hexdigest
+      return if actual == expected.downcase
+      raise "#{File.basename(path)}: sha256 is #{actual}, expected #{expected}"
     end
 
     def build(executor)

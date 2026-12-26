@@ -253,7 +253,9 @@ module RubyWasm
           name: "4.1",
           src: {
             type: "tarball",
-            url: "https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0.tar.gz"
+            url: "https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0.tar.gz",
+            sha256:
+              "26d71377347b7d8c608b562684ebdcd052737586da1b0891c4766ec65a6be2d3"
           },
           all_default_exts:
             "cgi/escape,continuation,coverage,date,digest/blake3,digest/bubblebabble,digest,digest/crc32,digest/md5,digest/rmd160,digest/sha1,digest/sha2,etc,fcntl,json,json/generator,json/parser,objspace,psych,rbconfig/sizeof,ripper,stringio,strscan,zlib,openssl",
@@ -263,7 +265,9 @@ module RubyWasm
           name: "4.0",
           src: {
             type: "tarball",
-            url: "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.0.tar.gz"
+            url: "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.gz",
+            sha256:
+              "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1"
           },
           all_default_exts:
             "cgi/escape,continuation,coverage,date,digest/bubblebabble,digest,digest/md5,digest/rmd160,digest/sha1,digest/sha2,etc,fcntl,json,json/generator,json/parser,objspace,pathname,psych,rbconfig/sizeof,ripper,stringio,strscan,monitor,zlib,openssl",
@@ -273,7 +277,9 @@ module RubyWasm
           name: "3.4",
           src: {
             type: "tarball",
-            url: "https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.1.tar.gz"
+            url: "https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.gz",
+            sha256:
+              "d0d3bf3dd8c224a3c3b7ecd816a0f1b2cbcf4f87b5afcbdbe91d3fef177f351a"
           },
           all_default_exts:
             "cgi/escape,continuation,coverage,date,digest/bubblebabble,digest,digest/md5,digest/rmd160,digest/sha1,digest/sha2,etc,fcntl,json,json/generator,json/parser,objspace,pathname,psych,rbconfig/sizeof,ripper,stringio,strscan,monitor,zlib,openssl",
@@ -283,7 +289,9 @@ module RubyWasm
           name: "3.3",
           src: {
             type: "tarball",
-            url: "https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.3.tar.gz"
+            url: "https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.gz",
+            sha256:
+              "d0438ee291b0cacaf97c7a71df4c939d7f3265c8c2d1b8ffe27311f71fc680b0"
           },
           all_default_exts:
             "bigdecimal,cgi/escape,continuation,coverage,date,dbm,digest/bubblebabble,digest,digest/md5,digest/rmd160,digest/sha1,digest/sha2,etc,fcntl,fiber,gdbm,json,json/generator,json/parser,nkf,objspace,pathname,psych,racc/cparse,rbconfig/sizeof,ripper,stringio,strscan,monitor,zlib,openssl",

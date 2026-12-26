@@ -8,6 +8,7 @@ class RubyWasm::Packager
   type build_source_tarball = {
     type: "tarball",
     url: String,
+    ?sha256: String,
   }
   type build_source_local = {
     type: "local",
