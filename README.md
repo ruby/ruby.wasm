@@ -146,6 +146,18 @@ A _build_ is a combination of ruby version, _profile_, and _target_.
   </tbody>
 </table>
 
+### OpenSSL
+
+OpenSSL only ships on `full`. You can set an alternative
+version via `RUBY_WASM_OPENSSL_VERSION`, and check it against
+its published SHA-256 with `RUBY_WASM_OPENSSL_SHA256`:
+
+```console
+$ RUBY_WASM_OPENSSL_VERSION=3.5.10 \
+  RUBY_WASM_OPENSSL_SHA256=809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03 \
+  rbwasm build --build-profile full -o ruby.wasm
+```
+
 ## Notable Limitations
 
 The current WASI target build does not yet support `Thread` related APIs. Specifically, WASI does not yet have an API for creating and managing threads yet.
