@@ -68,6 +68,27 @@ describe("GC integration", () => {
     vm.eval("GC.start");
   });
 
+  test("release the receiver and arguments of a call", async () => {
+    const vm = await initRubyVM();
+    vm.eval("class Released; end");
+    const values = [];
+    for (let i = 0; i < 100; i++) {
+      const receiver = vm.eval("Released.new");
+      const argument = vm.eval("Released.new");
+      receiver.call("equal?", argument);
+      argument.toString();
+      values.push(receiver, argument);
+    }
+    // The component model has no explicit drop
+    if (!values[0].inner.drop) return;
+    values.forEach((value) => value.inner.drop());
+
+    vm.eval("GC.start");
+    const living = Number(vm.eval("ObjectSpace.each_object(Released).count").toString());
+    // The conservative stack scanning may keep a few objects alive
+    expect(living).toBeLessThan(10);
+  });
+
   test("protect objects having same hash values from GC", async () => {
     const vm = await initRubyVM();
     vm.eval(`

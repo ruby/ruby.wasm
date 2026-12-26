@@ -238,6 +238,7 @@ __attribute__((noinline)) static void rb_abi_guest_rb_eval_string_protect_thunk(
 void rb_abi_guest_rb_eval_string_protect(
     rb_abi_guest_string_t *str, rb_abi_guest_tuple2_rb_abi_value_s32_t *ret0) {
   RB_WASM_LIB_RT(rb_abi_guest_rb_eval_string_protect_thunk(str, ret0));
+  rb_abi_guest_string_free(str);
 }
 
 struct rb_funcallv_thunk_ctx {
@@ -272,11 +273,14 @@ void rb_abi_guest_rb_funcallv_protect(
     rb_abi_lend_object(retval);
   }
   ret0->f0 = rb_abi_guest_rb_abi_value_new((void *)retval);
+  rb_abi_guest_rb_abi_value_free(&recv);
+  rb_abi_guest_list_rb_abi_value_free(args);
 }
 
 rb_abi_guest_rb_id_t rb_abi_guest_rb_intern(rb_abi_guest_string_t *name) {
   VALUE retval;
   RB_WASM_LIB_RT(retval = rb_intern((const char *)name->ptr));
+  rb_abi_guest_string_free(name);
   return (rb_abi_guest_rb_id_t)retval;
 }
 
@@ -303,6 +307,7 @@ rb_abi_guest_rstring_ptr_thunk(rb_abi_guest_rb_abi_value_t value,
 void rb_abi_guest_rstring_ptr(rb_abi_guest_rb_abi_value_t value,
                               rb_abi_guest_string_t *ret0) {
   RB_WASM_LIB_RT(rb_abi_guest_rstring_ptr_thunk(value, ret0));
+  rb_abi_guest_rb_abi_value_free(&value);
 }
 
 uint32_t rb_abi_guest_rb_abi_value_data_ptr(rb_abi_guest_rb_abi_value_t self) {

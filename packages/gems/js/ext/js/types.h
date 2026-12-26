@@ -30,6 +30,11 @@ typedef ext_list_string_t rb_abi_guest_list_string_t;
 #  define rb_abi_guest_rb_abi_value_new(val)                                   \
     exports_ruby_js_ruby_runtime_rb_abi_value_new(val)
 #  define rb_abi_guest_rb_abi_value_get(val) (*(val))
+// Borrowed handles of the resources that we export are plain pointers
+#  define rb_abi_guest_rb_abi_value_free(ptr) ((void)(ptr))
+#  define rb_abi_guest_list_rb_abi_value_free(ptr)                             \
+    exports_ruby_js_ruby_runtime_list_borrow_rb_abi_value_free(ptr)
+#  define rb_abi_guest_string_free(ptr) ext_string_free(ptr)
 #  define rb_abi_guest_rb_iseq_new(val)                                        \
     exports_ruby_js_ruby_runtime_rb_iseq_new(val)
 #  define rb_js_abi_host_js_value_equal(lhs, rhs)                              \
