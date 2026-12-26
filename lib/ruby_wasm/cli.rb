@@ -250,6 +250,18 @@ module RubyWasm
           wasi_sdk_version: "24.0"
         },
         {
+          name: "4.1",
+          src: {
+            type: "tarball",
+            url: "https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0.tar.gz",
+            sha256:
+              "26d71377347b7d8c608b562684ebdcd052737586da1b0891c4766ec65a6be2d3"
+          },
+          all_default_exts:
+            "cgi/escape,continuation,coverage,date,digest/blake3,digest/bubblebabble,digest,digest/crc32,digest/md5,digest/rmd160,digest/sha1,digest/sha2,etc,fcntl,json,json/generator,json/parser,objspace,psych,rbconfig/sizeof,ripper,stringio,strscan,zlib,openssl",
+          wasi_sdk_version: "24.0"
+        },
+        {
           name: "4.0",
           src: {
             type: "tarball",
@@ -280,18 +292,6 @@ module RubyWasm
             url: "https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.gz",
             sha256:
               "d0438ee291b0cacaf97c7a71df4c939d7f3265c8c2d1b8ffe27311f71fc680b0"
-          },
-          all_default_exts:
-            "bigdecimal,cgi/escape,continuation,coverage,date,dbm,digest/bubblebabble,digest,digest/md5,digest/rmd160,digest/sha1,digest/sha2,etc,fcntl,fiber,gdbm,json,json/generator,json/parser,nkf,objspace,pathname,psych,racc/cparse,rbconfig/sizeof,ripper,stringio,strscan,monitor,zlib,openssl",
-          wasi_sdk_version: "22.0"
-        },
-        {
-          name: "3.2",
-          src: {
-            type: "tarball",
-            url: "https://cache.ruby-lang.org/pub/ruby/3.2/ruby-3.2.11.tar.gz",
-            sha256:
-              "b3eeabd6636f334531db3ffdc3229eb05e524740e6c84fdc043720573cf2f8b2"
           },
           all_default_exts:
             "bigdecimal,cgi/escape,continuation,coverage,date,dbm,digest/bubblebabble,digest,digest/md5,digest/rmd160,digest/sha1,digest/sha2,etc,fcntl,fiber,gdbm,json,json/generator,json/parser,nkf,objspace,pathname,psych,racc/cparse,rbconfig/sizeof,ripper,stringio,strscan,monitor,zlib,openssl",

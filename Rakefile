@@ -9,7 +9,7 @@ require "ruby_wasm/rake_task"
 require "ruby_wasm/packager"
 require "ruby_wasm/cli"
 
-BUILD_SOURCES = %w[4.0 3.4 3.3 3.2 head]
+BUILD_SOURCES = %w[4.1 4.0 3.4 3.3 head]
 BUILD_PROFILES = %w[full minimal]
 
 BUILDS =
@@ -39,6 +39,12 @@ NPM_PACKAGES = [
     enable_component_model: true
   },
   {
+    name: "ruby-4.1-wasm-wasi",
+    ruby_version: "4.1",
+    gemfile: "packages/npm-packages/ruby-4.1-wasm-wasi/Gemfile",
+    target: "wasm32-unknown-wasip1"
+  },
+  {
     name: "ruby-4.0-wasm-wasi",
     ruby_version: "4.0",
     gemfile: "packages/npm-packages/ruby-4.0-wasm-wasi/Gemfile",
@@ -54,12 +60,6 @@ NPM_PACKAGES = [
     name: "ruby-3.3-wasm-wasi",
     ruby_version: "3.3",
     gemfile: "packages/npm-packages/ruby-3.3-wasm-wasi/Gemfile",
-    target: "wasm32-unknown-wasip1"
-  },
-  {
-    name: "ruby-3.2-wasm-wasi",
-    ruby_version: "3.2",
-    gemfile: "packages/npm-packages/ruby-3.2-wasm-wasi/Gemfile",
     target: "wasm32-unknown-wasip1"
   },
   { name: "ruby-wasm-wasi", target: "wasm32-unknown-wasip1" }

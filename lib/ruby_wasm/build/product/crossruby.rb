@@ -371,6 +371,14 @@ module RubyWasm
         unless env_emcc_ldflags.empty?
           ldflags << env_emcc_ldflags
         end
+        # Link libcrypto before libc. The archive index of Emscripten's libc.a
+        # also lists static functions, such as BF_set_key in crypt_blowfish.o.
+        # Ruby's Makefile puts -lc before -lcrypto, so wasm-ld would take that
+        # entry, never load OpenSSL's BF_set_key, and emit calls to a wrong
+        # function.
+        if @openssl
+          xldflags << File.join(@openssl.install_root, "lib", "libcrypto.a")
+        end
       else
         raise "unknown target: #{target}" unless @toolchain.wasi_sysroot?
       end

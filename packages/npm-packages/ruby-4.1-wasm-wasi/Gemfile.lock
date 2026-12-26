@@ -4,14 +4,10 @@ PATH
     ruby_wasm (2.10.1)
       logger
 
-PATH
-  remote: ../../gems/js
-  specs:
-    js (2.10.1)
-
 GEM
   remote: https://rubygems.org/
   specs:
+    js (2.10.1)
     logger (1.7.0)
     power_assert (2.0.3)
     test-unit (3.6.2)
@@ -22,7 +18,7 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
-  js!
+  js (= 2.10.1)
   power_assert
   ruby_wasm!
   test-unit
