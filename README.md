@@ -72,6 +72,11 @@ See the `README.md` of each package for more detail and its usage.
   </thead>
   <tbody>
     <tr>
+      <td><a href="/packages/npm-packages/ruby-4.1-wasm-wasi">@ruby/4.1-wasm-wasi</a></td>
+      <td>CRuby 4.1 built on WASI with JS interop support</td>
+      <td><a href="https://www.npmjs.com/package/@ruby/4.1-wasm-wasi" rel="nofollow"><img src="https://badge.fury.io/js/@ruby%2F4.1-wasm-wasi.svg" alt="npm version" style="max-width: 100%;"></a></td>
+    </tr>
+    <tr>
       <td><a href="/packages/npm-packages/ruby-4.0-wasm-wasi">@ruby/4.0-wasm-wasi</a></td>
       <td>CRuby 4.0 built on WASI with JS interop support</td>
       <td><a href="https://www.npmjs.com/package/@ruby/4.0-wasm-wasi" rel="nofollow"><img src="https://badge.fury.io/js/@ruby%2F4.0-wasm-wasi.svg" alt="npm version" style="max-width: 100%;"></a></td>

@@ -250,6 +250,16 @@ module RubyWasm
           wasi_sdk_version: "24.0"
         },
         {
+          name: "4.1",
+          src: {
+            type: "tarball",
+            url: "https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0.tar.gz"
+          },
+          all_default_exts:
+            "cgi/escape,continuation,coverage,date,digest/blake3,digest/bubblebabble,digest,digest/crc32,digest/md5,digest/rmd160,digest/sha1,digest/sha2,etc,fcntl,json,json/generator,json/parser,objspace,psych,rbconfig/sizeof,ripper,stringio,strscan,zlib,openssl",
+          wasi_sdk_version: "24.0"
+        },
+        {
           name: "4.0",
           src: {
             type: "tarball",
