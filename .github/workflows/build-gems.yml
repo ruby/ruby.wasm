@@ -26,8 +26,7 @@ jobs:
         with:
           supported-ruby-platforms: |
             exclude: [arm-linux, arm-linux-musl, x64-mingw32, aarch64-mingw-ucrt]
-          stable-ruby-versions: |
-            exclude: [head]
+          stable-ruby-versions: false
 
   cross-gem:
     name: Compile native gem for ${{ matrix.ruby-platform }}
@@ -60,7 +59,9 @@ jobs:
         id: cross-gem
         env:
           PLATFORM: ${{ matrix.ruby-platform }}
-          RUBY_VERSIONS: ${{ join(fromJSON(needs.ci-data.outputs.result).stable-ruby-versions, ',') }}
+          # Every version listed here must be supported by the rb_sys version in
+          # Cargo.lock. rb_sys 0.9.130 does not support Ruby 4.1 yet.
+          RUBY_VERSIONS: "3.3,3.4,4.0"
           RB_SYS_VERSION: ${{ steps.rb-sys.outputs.version }}
         run: |
           gem install rb_sys -v "$RB_SYS_VERSION"
