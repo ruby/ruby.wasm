@@ -45,6 +45,18 @@ jobs:
       - run: bundle exec rake check:bindgen
       - run: git diff --exit-code
 
+  unit-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4.1"
+          bundler-cache: true
+      - run: bundle exec rake test:unit
+
   build-builder-image:
     strategy:
       fail-fast: false
@@ -169,7 +181,7 @@ jobs:
         if: ${{ matrix.entry.test != '' }}
 
   release-artifacts:
-    needs: [rake-tasks]
+    needs: [rake-tasks, unit-test]
     runs-on: ubuntu-24.04
     if: ${{ startsWith(github.ref, 'refs/tags/') || inputs.publish }}
     permissions:

@@ -39,12 +39,15 @@ EOS
   output
 end
 
-def sh_or_warn(*cmd)
-  sh *cmd do |ok, status|
-    unless ok
-      warn "Command failed with status (#{status.exitstatus}): #{cmd.join ""}"
-    end
-  end
+# Returns true if the version is on npm afterwards.
+def npm_publish(tarball, tag)
+  require "open3"
+  cmd = ["npm", "publish", "--tag", tag, tarball]
+  puts cmd.join(" ")
+  output, status = Open3.capture2e(*cmd)
+  puts output
+  # The version already exists when a failed release job is re-run.
+  status.success? || output.include?("cannot publish over the previously")
 end
 
 def rake_task_matrix
@@ -179,16 +182,27 @@ namespace :ci do
         .flat_map { |_, entries| entries }
         .map { |entry| "release/#{entry[:artifact_name]}/*" }
     File.open("release/note.md", "w") { |f| f.print release_note }
-    matrix[:npm].each do |task|
-      next unless task[:should_publish]
-      artifact = task[:artifact_name]
-      tarball = Dir.glob("release/#{artifact}/*")
-      next if tarball.empty?
-      tarball = tarball[0]
-      # tolerate failure as a case that has already been released
-      npm_tag = nightly ? "next" : "latest"
-      sh_or_warn %Q(npm publish --tag #{npm_tag} #{tarball})
+    npm_tag = nightly ? "next" : "latest"
+    failed =
+      matrix[:npm]
+        .select { |task| task[:should_publish] }
+        .map { |task| task[:artifact_name] }
+        .reject do |artifact|
+          tarball = Dir.glob("release/#{artifact}/*").first
+          tarball && npm_publish(tarball, npm_tag)
+        end
+
+    if system("gh", "release", "view", args[:tag], out: File::NULL)
+      puts "GitHub release #{args[:tag]} already exists"
+    else
+      sh %Q(gh release create #{args[:tag]} --title #{args[:tag]} --notes-file release/note.md #{nightly ? "--prerelease" : ""} #{files.join(" ")})
     end
-    sh %Q(gh release create #{args[:tag]} --title #{args[:tag]} --notes-file release/note.md #{nightly ? "--prerelease" : ""} #{files.join(" ")})
+
+    # Report npm failures last, so that they don't hold back the other packages.
+    unless failed.empty?
+      message = "Failed to publish to npm: #{failed.join(", ")}"
+      raise message unless nightly
+      puts "::warning::#{message}"
+    end
   end
 end

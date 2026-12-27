@@ -120,3 +120,16 @@ jobs:
           cd packages/gems/js
           gem build
           gem push js-*.gem
+
+  verify-stable-release:
+    if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.event.inputs.type == 'stable') }}
+    needs:
+      - create-tag
+      - release-tag-npm-packages
+      - release-tag-ruby_wasm-gem
+      - release-tag-js-gem
+    permissions:
+      contents: read
+    uses: ./.github/workflows/verify-release.yml
+    with:
+      version: ${{ needs.create-tag.outputs.tag-name || github.ref_name }}
