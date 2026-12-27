@@ -22,6 +22,7 @@ module RubyWasm
     }
 
     DEFAULT_RUBIES_DIR: string
+    RUBY_RELEASES_PATH: String
 
     @stdout: IO
     @stderr: IO
@@ -38,6 +39,7 @@ module RubyWasm
 
     def build_config: (cli_options options) -> Packager::build_config
     def compute_build_alias: (cli_options options) -> Packager::build_config
+    def self.tarball_source: (String series) -> Packager::build_source_tarball
     def self.build_config_aliases: (string root) -> Hash[string, Packager::build_config]
     def self.bundled_patches_path: () -> string
     def root: () -> string

@@ -1,3 +1,4 @@
+require "json"
 require "optparse"
 require "rbconfig"
 
@@ -235,6 +236,19 @@ module RubyWasm
       config
     end
 
+    # The Ruby releases to build. `rake ruby:update` updates this file.
+    RUBY_RELEASES_PATH = File.expand_path("../ruby_releases.json", __FILE__)
+
+    def self.tarball_source(series)
+      release = JSON.parse(File.read(RUBY_RELEASES_PATH)).fetch(series)
+      {
+        type: "tarball",
+        url:
+          "https://cache.ruby-lang.org/pub/ruby/#{series}/ruby-#{release["version"]}.tar.gz",
+        sha256: release["sha256"]
+      }
+    end
+
     # Retrieves the alias definitions for the Ruby sources.
     def self.build_config_aliases(root)
       # @type var aliases: Array[RubyWasm::Packager::build_source]
@@ -251,48 +265,28 @@ module RubyWasm
         },
         {
           name: "4.1",
-          src: {
-            type: "tarball",
-            url: "https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0.tar.gz",
-            sha256:
-              "26d71377347b7d8c608b562684ebdcd052737586da1b0891c4766ec65a6be2d3"
-          },
+          src: tarball_source("4.1"),
           all_default_exts:
             "cgi/escape,continuation,coverage,date,digest/blake3,digest/bubblebabble,digest,digest/crc32,digest/md5,digest/rmd160,digest/sha1,digest/sha2,etc,fcntl,json,json/generator,json/parser,objspace,psych,rbconfig/sizeof,ripper,stringio,strscan,zlib,openssl",
           wasi_sdk_version: "24.0"
         },
         {
           name: "4.0",
-          src: {
-            type: "tarball",
-            url: "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.gz",
-            sha256:
-              "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1"
-          },
+          src: tarball_source("4.0"),
           all_default_exts:
             "cgi/escape,continuation,coverage,date,digest/bubblebabble,digest,digest/md5,digest/rmd160,digest/sha1,digest/sha2,etc,fcntl,json,json/generator,json/parser,objspace,pathname,psych,rbconfig/sizeof,ripper,stringio,strscan,monitor,zlib,openssl",
           wasi_sdk_version: "24.0"
         },
         {
           name: "3.4",
-          src: {
-            type: "tarball",
-            url: "https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.gz",
-            sha256:
-              "d0d3bf3dd8c224a3c3b7ecd816a0f1b2cbcf4f87b5afcbdbe91d3fef177f351a"
-          },
+          src: tarball_source("3.4"),
           all_default_exts:
             "cgi/escape,continuation,coverage,date,digest/bubblebabble,digest,digest/md5,digest/rmd160,digest/sha1,digest/sha2,etc,fcntl,json,json/generator,json/parser,objspace,pathname,psych,rbconfig/sizeof,ripper,stringio,strscan,monitor,zlib,openssl",
           wasi_sdk_version: "22.0"
         },
         {
           name: "3.3",
-          src: {
-            type: "tarball",
-            url: "https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.gz",
-            sha256:
-              "d0438ee291b0cacaf97c7a71df4c939d7f3265c8c2d1b8ffe27311f71fc680b0"
-          },
+          src: tarball_source("3.3"),
           all_default_exts:
             "bigdecimal,cgi/escape,continuation,coverage,date,dbm,digest/bubblebabble,digest,digest/md5,digest/rmd160,digest/sha1,digest/sha2,etc,fcntl,fiber,gdbm,json,json/generator,json/parser,nkf,objspace,pathname,psych,racc/cparse,rbconfig/sizeof,ripper,stringio,strscan,monitor,zlib,openssl",
           wasi_sdk_version: "22.0"
