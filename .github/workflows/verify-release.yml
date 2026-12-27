@@ -1,0 +1,71 @@
+# Installs the published packages of a stable release and tries them out.
+name: Verify release
+on:
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      version:
+        type: string
+        description: "Released version. Defaults to the latest release"
+        default: ""
+  # Changes to the checks themselves are tried on the latest release.
+  pull_request:
+    paths:
+      - ".github/workflows/verify-release.yml"
+      - "rakelib/verify_release.rake"
+      - "test/release/**"
+
+permissions:
+  contents: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  npm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4.1"
+          bundler-cache: true
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22.20.0"
+      - run: bundle exec rake "verify_release:npm[${VERSION:-$(gh release view --json tagName -q .tagName)}]"
+        env:
+          VERSION: ${{ inputs.version }}
+
+  gem:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { ruby: "3.3", platform: x86_64-linux }
+          - { ruby: "3.4", platform: x86_64-linux }
+          - { ruby: "4.0", platform: x86_64-linux }
+          # No precompiled gem yet, so this one is built from source.
+          - { ruby: "4.1", platform: ruby }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler: none
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22.20.0"
+      - run: sudo apt-get update && sudo apt-get install -y libclang-dev
+        if: ${{ matrix.platform == 'ruby' }}
+      - run: ./test/release/verify_gem.sh "${VERSION:-$(gh release view --json tagName -q .tagName)}" "$PLATFORM"
+        env:
+          VERSION: ${{ inputs.version }}
+          PLATFORM: ${{ matrix.platform }}
