@@ -9,6 +9,7 @@ group :development do
   gem "rake-compiler"
   gem "rb_sys", "0.9.124"
   gem "rdoc", "~> 7.0"
+  gem "test-unit"
 end
 
 group :check do
