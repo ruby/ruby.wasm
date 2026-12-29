@@ -44,7 +44,7 @@ ruby-head-wasm-wasi
    ├─ ruby-wasm-wasi:test:run
    └─ ruby-wasm-wasi:test:node-examples
 
-ruby-4.0-wasm-wasi, ruby-3.x-wasm-wasi
+ruby-4.x-wasm-wasi, ruby-3.x-wasm-wasi
 └─ test
    └─ ruby-wasm-wasi:test:run
 
