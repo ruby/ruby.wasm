@@ -58,6 +58,14 @@ $ wasmtime my-ruby-app.wasm /src/my_app.rb
 Hello
 ```
 
+To omit host-built shared libraries from a gem bundle, add
+`--exclude '**/*.so'` to `rbwasm pack`. This lets gems such as Racc fall
+back to their Ruby implementation when the native extension is absent.
+Quote each glob to prevent shell expansion. Patterns apply to every
+`--dir` relative to its host directory, so use a narrower pattern such as
+`--exclude '**/racc/cparse.so'` to keep other shared libraries.
+You can repeat `--exclude` for additional patterns.
+
 ## npm packages (for JavaScript host environments)
 
 See the `README.md` of each package for more detail and its usage.
