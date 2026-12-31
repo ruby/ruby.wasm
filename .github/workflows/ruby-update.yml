@@ -1,0 +1,117 @@
+# Releases ruby.wasm with the latest patch releases of Ruby.
+# See "Updating to New Ruby Patch Releases" in CONTRIBUTING.md.
+name: Update Ruby
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      include-unreleased:
+        type: boolean
+        description: "Release other changes too"
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  propose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    concurrency: ruby-update-propose-${{ github.ref }}
+    permissions:
+      actions: write # Cancel older runs
+      contents: write
+      issues: write
+      pull-requests: write
+      statuses: write
+    outputs:
+      number: ${{ steps.propose.outputs.number }}
+      sha: ${{ steps.propose.outputs.sha }}
+      base-sha: ${{ steps.propose.outputs.base-sha }}
+      release: ${{ steps.propose.outputs.release }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+      - id: propose
+        run: rake ruby:propose_update
+        env:
+          INCLUDE_UNRELEASED: ${{ inputs.include-unreleased }}
+      - name: Show the tests on the pull request
+        if: ${{ steps.propose.outputs.sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state=pending -f context="Update Ruby" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+        env:
+          SHA: ${{ steps.propose.outputs.sha }}
+
+  # The called workflows contain publishing jobs, which are skipped here. GitHub
+  # still wants their permissions to be granted.
+  build:
+    needs: propose
+    if: ${{ needs.propose.outputs.sha }}
+    permissions:
+      contents: write
+      id-token: write
+      packages: write
+    uses: ./.github/workflows/build.yml
+    with:
+      ref: ${{ needs.propose.outputs.sha }}
+
+  build-gems:
+    needs: propose
+    if: ${{ needs.propose.outputs.sha }}
+    permissions:
+      contents: write
+      id-token: write
+      packages: write
+    uses: ./.github/workflows/build-gems.yml
+    with:
+      ref: ${{ needs.propose.outputs.sha }}
+
+  report:
+    needs: [propose, build, build-gems]
+    if: ${{ !cancelled() && needs.propose.outputs.sha }}
+    runs-on: ubuntu-24.04
+    permissions:
+      statuses: write
+    steps:
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state="$STATE" -f context="Update Ruby" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+        env:
+          SHA: ${{ needs.propose.outputs.sha }}
+          STATE: ${{ needs.build.result == 'success' && needs.build-gems.result == 'success' && 'success' || 'failure' }}
+
+  release:
+    needs: [propose, build, build-gems]
+    if: ${{ needs.propose.outputs.release == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Waits for the approval of a maintainer.
+    environment: ruby-release
+    permissions:
+      actions: write # Start release.yml
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+      - run: rake "ruby:release_update[$NUMBER,$SHA,$BASE_SHA]"
+        env:
+          NUMBER: ${{ needs.propose.outputs.number }}
+          SHA: ${{ needs.propose.outputs.sha }}
+          BASE_SHA: ${{ needs.propose.outputs.base-sha }}

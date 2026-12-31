@@ -10,7 +10,8 @@ class RubyUpdater
     "https://raw.githubusercontent.com/ruby/www.ruby-lang.org/master/_data"
   INDEX = "https://cache.ruby-lang.org/pub/ruby/index.txt"
 
-  Update = Struct.new(:series, :from, :to, :url, :sha256, keyword_init: true)
+  Update =
+    Struct.new(:series, :from, :to, :url, :sha256, :post, keyword_init: true)
 
   def self.fetch
     new(
@@ -43,6 +44,18 @@ class RubyUpdater
       from = Gem::Version.new(release["version"])
       next unless Gem::Version.new(latest["version"]) > from
       build_update(series, release["version"], latest)
+    end
+  end
+
+  # Returns the content of ruby_releases.json after the updates
+  def self.apply(current, updates)
+    updates.reduce(current) do |releases, update|
+      releases.merge(
+        update.series => {
+          "version" => update.to,
+          "sha256" => update.sha256
+        }
+      )
     end
   end
 
@@ -88,6 +101,13 @@ class RubyUpdater
       raise "Ruby #{version}: the announced sha256 is #{announced.inspect}, " \
               "but index.txt has #{indexed.inspect}"
     end
-    Update.new(series:, from:, to: version, url:, sha256: announced)
+    Update.new(
+      series:,
+      from:,
+      to: version,
+      url:,
+      sha256: announced,
+      post: release["post"]
+    )
   end
 end
