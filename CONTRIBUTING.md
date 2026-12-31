@@ -159,11 +159,25 @@ $ npm install --save @ruby/wasm-wasi@2.8.0-2025-12-29-a
 
 ## Updating to New Ruby Patch Releases
 
+The ["Update Ruby" workflow](.github/workflows/ruby-update.yml) looks for new releases every hour:
+
+1. It opens a pull request that updates `lib/ruby_wasm/ruby_releases.json`, then builds and tests all packages.
+2. It waits for a maintainer to approve the `ruby-release` deployment.
+3. It merges the pull request and starts `release.yml` with the next patch version.
+
+If the tests fail, push a fix to the branch of the pull request, then run the workflow by hand. Your commits are kept. Close the pull request to skip an update.
+
+If `main` has other unreleased changes to the packages, the update is only tested. Run the workflow by hand with "Release other changes too" to release everything together.
+
+The workflow also opens an issue when a new Ruby version is out, or when one that we build has reached its end of life.
+
+To try out changes to the workflow, run it on another branch. It then uses that branch instead of `main` and doesn't start a release.
+
+To update the file by hand:
+
 ```console
 $ rake ruby:update
 ```
-
-This updates `lib/ruby_wasm/ruby_releases.json` to the latest patch release of each Ruby version that we build. It also tells you when a new Ruby version is out, or when one that we build has reached its end of life.
 
 ## Adding Support for a New Ruby Version
 

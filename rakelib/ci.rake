@@ -39,6 +39,28 @@ EOS
   output
 end
 
+# Lists the Ruby versions that changed since the latest stable release.
+def ruby_updates_note
+  path = "lib/ruby_wasm/ruby_releases.json"
+  tag = `gh release view --json tagName --jq .tagName`.strip
+  previous =
+    `gh api -H "Accept: application/vnd.github.raw+json" "repos/{owner}/{repo}/contents/#{path}?ref=#{tag}"`
+  # Releases up to 2.11.1 don't have the file.
+  return "" unless $?.success?
+
+  previous = JSON.parse(previous)
+  changes =
+    JSON
+      .parse(File.read(path))
+      .filter_map do |series, release|
+        from = previous.dig(series, "version")
+        to = release["version"]
+        next if from == to
+        from ? "- Ruby #{from} → #{to}\n" : "- Ruby #{to} (new)\n"
+      end
+  changes.empty? ? "" : "## Ruby updates\n\n#{changes.join}\n"
+end
+
 # Returns true if the version is on npm afterwards.
 def npm_publish(tarball, tag)
   require "open3"
@@ -181,7 +203,8 @@ namespace :ci do
       matrix
         .flat_map { |_, entries| entries }
         .map { |entry| "release/#{entry[:artifact_name]}/*" }
-    File.open("release/note.md", "w") { |f| f.print release_note }
+    note = nightly ? release_note : ruby_updates_note + release_note
+    File.write("release/note.md", note)
     npm_tag = nightly ? "next" : "latest"
     failed =
       matrix[:npm]
