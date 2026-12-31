@@ -157,13 +157,21 @@ $ npm install --save @ruby/wasm-wasi@2.8.0-2025-12-29-a
 ```
 
 
+## Updating to New Ruby Patch Releases
+
+```console
+$ rake ruby:update
+```
+
+This updates `lib/ruby_wasm/ruby_releases.json` to the latest patch release of each Ruby version that we build. It also tells you when a new Ruby version is out, or when one that we build has reached its end of life.
+
 ## Adding Support for a New Ruby Version
 
 When a new version of Ruby is released, the following steps need to be taken to add support for it in ruby.wasm:
 
-1. Update `lib/ruby_wasm/cli.rb`:
-   - Add a new entry in the `build_config_aliases` method for the new version
-   - Specify the tarball URL and required default extensions
+1. Add the release:
+   - Add its version and the SHA-256 of its `.tar.gz` to `lib/ruby_wasm/ruby_releases.json`
+   - Add a new entry in the `build_config_aliases` method in `lib/ruby_wasm/cli.rb`, with the required default extensions
 
 2. Update `Rakefile`:
    - Add the new version to `BUILD_SOURCES`

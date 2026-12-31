@@ -1,0 +1,18 @@
+{
+  "4.1": {
+    "version": "4.1.0",
+    "sha256": "26d71377347b7d8c608b562684ebdcd052737586da1b0891c4766ec65a6be2d3"
+  },
+  "4.0": {
+    "version": "4.0.10",
+    "sha256": "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1"
+  },
+  "3.4": {
+    "version": "3.4.13",
+    "sha256": "d0d3bf3dd8c224a3c3b7ecd816a0f1b2cbcf4f87b5afcbdbe91d3fef177f351a"
+  },
+  "3.3": {
+    "version": "3.3.14",
+    "sha256": "d0438ee291b0cacaf97c7a71df4c939d7f3265c8c2d1b8ffe27311f71fc680b0"
+  }
+}
