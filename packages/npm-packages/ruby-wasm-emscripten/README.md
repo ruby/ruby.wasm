@@ -20,7 +20,7 @@ $ npm install --save @ruby/wasm-emscripten@latest @ruby/head-wasm-emscripten@lat
 # or if you want the nightly snapshot
 $ npm install --save @ruby/head-wasm-emscripten@next
 # or you can specify the exact snapshot version
-$ npm install --save @ruby/head-wasm-emscripten@2.11.2-2026-12-31-a
+$ npm install --save @ruby/head-wasm-emscripten@2.11.3-2027-01-01-a
 ```
 
 ## Quick Start

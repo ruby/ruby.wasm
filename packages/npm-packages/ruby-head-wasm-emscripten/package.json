@@ -1,6 +1,6 @@
 {
   "name": "@ruby/head-wasm-emscripten",
-  "version": "2.11.2",
+  "version": "2.11.3",
   "description": "Ruby head built on Emscripten",
   "type": "commonjs",
   "main": "dist/index.js",
