@@ -2319,8 +2319,8 @@ checksum = "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b"
 
 [[package]]
 name = "wasi-vfs-cli"
-version = "0.6.3"
-source = "git+https://github.com/kateinoigakukun/wasi-vfs/?rev=4ec943bb115f33b6561647fae75de69eddc63be6#4ec943bb115f33b6561647fae75de69eddc63be6"
+version = "0.6.4"
+source = "git+https://github.com/kateinoigakukun/wasi-vfs/?tag=v0.6.4#05b60041d7894806d72b2cbd252beb169e7c3525"
 dependencies = [
  "anyhow",
  "glob",
