@@ -129,15 +129,24 @@ module RubyWasm
   class OpenSSLProduct < AutoconfProduct
     OPENSSL_VERSION: String
     @build_dir: String
+    @version: String
+    @sha256: String?
 
     attr_reader target: Target
+    attr_reader version: String
     def initialize: (String build_dir, Target target, Toolchain toolchain) -> void
     def product_build_dir: -> String
     def destdir: -> String
     def install_root: -> String
     def name: -> String
+    def tarball_url: -> String
+    def self.verify_sha256: (String path, String? expected) -> void
     def configure_args: -> Array[String]
     def build: (BuildExecutor executor) -> void
+
+    private
+
+    def env_value: (String name) -> String?
   end
 
   class WasiVfsProduct < BuildProduct
