@@ -152,7 +152,7 @@ class RubyWasm::Packager::FileSystem
 
   def each_gem_extension_path
     @packager.specs.each do |spec|
-      if !spec.extensions.empty? && File.exist?(spec.extension_dir)
+      if !@packager.extensions_for(spec).empty? && File.exist?(spec.extension_dir)
         relative = File.join(bundle_relative_path, "extensions", spec.full_name)
         yield relative, spec.extension_dir
       end

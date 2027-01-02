@@ -15,6 +15,7 @@ module RubyWasm
       stdlib: bool,
       without_stdlib_components: Array[String],
       disable_gems: bool,
+      gem_extensions: Hash[String, Array[String]],
       gemfile: String?,
       patches: Array[String],
       format: String,
