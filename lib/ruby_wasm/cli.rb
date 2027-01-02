@@ -56,6 +56,7 @@ module RubyWasm
         without_stdlib_components: [],
         dest_dir: nil,
         disable_gems: false,
+        gem_extensions: {},
         gemfile: nil,
         patches: [],
       }
@@ -104,6 +105,22 @@ module RubyWasm
 
           opts.on("--without-stdlib COMPONENT", "Exclude stdlib component") do |component|
             options[:without_stdlib_components] << component
+          end
+
+          opts.on(
+            "--gem-extensions GEM=PATH[,PATH...]",
+            "Replace a gem's static extensions with gem-relative extconf.rb paths.",
+            "Use GEM= to skip all its extensions. Last setting per gem wins."
+          ) do |value|
+            name, paths = value.split("=", 2)
+            raise OptionParser::InvalidArgument, value if !name || name.empty? || !paths
+            extensions = paths.split(",", -1)
+            extensions.each do |path|
+              if File.absolute_path?(path) || path.split("/").include?("..") || File.basename(path) != "extconf.rb"
+                raise OptionParser::InvalidArgument, path
+              end
+            end
+            options[:gem_extensions][name] = extensions
           end
 
           opts.on("--disable-gems", "Disable gems") do
@@ -359,6 +376,9 @@ module RubyWasm
     def derive_packager(options)
       __skip__ = definition = nil
       features = RubyWasm::FeatureSet.derive_from_env
+      if !options[:gem_extensions].empty? && features.support_dynamic_linking?
+        raise OptionParser::InvalidArgument, "--gem-extensions requires static linking"
+      end
       # The head ruby & dynamic linking uses "bundle" command to build gems instead of in-process integration.
       use_in_process_gem_building = !(options[:ruby_version] == "head" && features.support_dynamic_linking?)
       __skip__ = if defined?(Bundler) && !options[:disable_gems] && use_in_process_gem_building
@@ -376,6 +396,7 @@ module RubyWasm
       RubyWasm::Packager.new(
         root, build_config(options), definition,
         features: features,
+        gem_extensions: options[:gem_extensions],
       )
     end
 

@@ -10,7 +10,9 @@ class RubyWasm::Packager
   # @param config [Hash] The build config used for building Ruby.
   # @param definition [Bundler::Definition] The Bundler definition.
   # @param features [RubyWasm::FeatureSet] The features used for packaging.
-  def initialize(root, config = nil, definition = nil, features: RubyWasm::FeatureSet.derive_from_env)
+  # @param gem_extensions [Hash] Replacement extconf.rb paths by gem name.
+  def initialize(root, config = nil, definition = nil, features: RubyWasm::FeatureSet.derive_from_env, gem_extensions: {})
+    @gem_extensions = gem_extensions
     @root = root
     @definition = definition
     @config = config
@@ -85,6 +87,17 @@ class RubyWasm::Packager
       .reject { |spec| EXCLUDED_GEMS.include?(spec.name) }
       .reject { |spec| spec.is_a?(Bundler::LazySpecification) }
     @specs
+  end
+
+  def extensions_for(spec)
+    paths = @gem_extensions[spec.name]
+    return spec.extensions unless paths
+
+    paths.each do |path|
+      unless File.file?(File.join(spec.full_gem_path, path))
+        raise ArgumentError, "Missing extension for #{spec.full_name}: #{path}"
+      end
+    end
   end
 
   def features

@@ -49,7 +49,7 @@ class RubyWasm::Packager::Core
     def specs_with_extensions
       @packager.specs.filter_map do |spec|
         exts =
-          spec.extensions.select do |ext|
+          @packager.extensions_for(spec).select do |ext|
             # Filter out extensions of default gems (e.g. json, openssl)
             # for the exactly same gem version.
             File.exist?(File.join(spec.full_gem_path, ext))
@@ -394,7 +394,10 @@ class RubyWasm::Packager::Core
       base = "ruby-#{src_channel}-#{target_triplet}#{options[:suffix]}"
       exts = specs_with_extensions.sort
       hash = ::Digest::MD5.new
-      specs_with_extensions.each { |spec, _| hash << spec.full_name }
+      exts.each do |spec, paths|
+        hash << spec.full_name
+        hash << paths.inspect unless paths == spec.extensions
+      end
       if enabled = @packager.features.support_component_model?
         hash << enabled.to_s
       end

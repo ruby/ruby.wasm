@@ -20,11 +20,14 @@ class RubyWasm::Packager
 
   type bytes = String
 
+  @gem_extensions: Hash[String, Array[String]]
+  def extensions_for: (untyped spec) -> Array[String]
+
   @definition: untyped
   @config: build_config
   @features: RubyWasm::FeatureSet
 
-  def initialize: (string root, build_config?, untyped? definition, features: RubyWasm::FeatureSet) -> void
+  def initialize: (string root, build_config?, untyped? definition, ?features: RubyWasm::FeatureSet, ?gem_extensions: Hash[String, Array[String]]) -> void
 
   def package: (RubyWasm::BuildExecutor, string dest_dir, untyped options) -> bytes
 
